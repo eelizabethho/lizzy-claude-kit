@@ -19,6 +19,6 @@ link "$kit/CLAUDE.md" "$dest/CLAUDE.md"
 link "$kit/hooks/notify.sh" "$dest/hooks/notify.sh"
 link "$kit/hooks/Claude Pop-ups.app" "$dest/hooks/Claude Pop-ups.app"
 for skill in "$kit"/skills/*/; do
-  [ -f "$skill/SKILL.md" ] || continue
+  [ -f "$skill/SKILL.md" ] || [ -f "$skill/.claude-plugin/plugin.json" ] || continue
   link "${skill%/}" "$dest/skills/$(basename "$skill")"
 done
